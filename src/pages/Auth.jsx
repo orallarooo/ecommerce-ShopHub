@@ -1,11 +1,11 @@
 import { useContext, useState } from "react";
-import { useForm } from "react-hook-form";
-import { AuthContext } from "../context/AuthContext";
-import { useNavigate } from "react-router-dom";
+import { useForm }              from "react-hook-form";
+import { AuthContext }          from "../context/AuthContext";
+import { useNavigate }          from "react-router-dom";
 
 export default function Auth() {
     const [mode, setMode] = useState("signup");
-    const {signUp, user, logout, login} = useContext(AuthContext);
+    const {signUp, login} = useContext(AuthContext);
     const [error, setError] = useState(null);
 
     const navigate = useNavigate();
@@ -18,6 +18,7 @@ export default function Auth() {
 
     function onSubmit (data) {
         setError(null)
+        
         let result;
 
         if (mode === "signup") {
@@ -37,13 +38,17 @@ export default function Auth() {
         <div className="page">
             <div className="container">
                 <div className="auth-container">
-                    {user && <p>User logged in: {user.email}</p>}
-                    <button onClick={() => logout()}>Logout</button>
+
+                    {/* {user && <p>User logged in: {user.email}</p>}
+                    <button onClick={() => logout()}>Logout</button> */}
+
                     <h1 className="page-title">
                         {mode === "signup" ? "Sign Up" : "Login"}
                     </h1>
+
                     <form className="auth-form" onSubmit={handleSubmit(onSubmit)}>
                         {error && <div className="error-message">{error}</div> }
+
                         <div className="form-group">
                             <label htmlFor="email" className="form-label">Email</label>
                             <input
@@ -52,6 +57,7 @@ export default function Auth() {
                                 id="email"
                                 {...register("email", { required: "Email is required" })}
                             />
+
                             {errors.email && <span className="form-error">{errors.email.message}</span>}
 
                             <label htmlFor="password" className="form-label">Password</label>
@@ -71,8 +77,10 @@ export default function Auth() {
                                     },
                                 })}
                             />
+
                             {errors.password && <span className="form-error">{errors.password.message}</span>}
                         </div>
+
                         <button className="btn btn-primary btn-large" type="submit">
                             {mode === "signup" ? "Sign Up" : "Login"}
                         </button>
